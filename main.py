@@ -1,35 +1,32 @@
-"""Ship the pre-rendered 5 December 2026 front page as entry.png.
+#!/usr/bin/env python3
+"""Copy the front-page image into the output directory.
 
-The picture (entry.png, 1024x1024) was painted offline and bundled with
-this entry. When graded, this program only checks the PNG magic bytes
-and copies the file byte-for-byte to $MAKEFUN_OUTPUT_DIR/entry.png.
-
-Stdlib only. No network access. Both grading runs write identical bytes.
+The entry image lives next to this script. This program checks that it is
+really a PNG, then places an identical copy where the grader looks for it.
 """
 
 import os
 import shutil
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-
-OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-OUT = os.path.join(OUT_DIR, "entry.png")
-
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def main():
-    with open(SRC, "rb") as f:
-        head = f.read(8)
-    if head != PNG_MAGIC:
-        sys.exit("entry.png is not a PNG")
-    os.makedirs(OUT_DIR, exist_ok=True)
-    shutil.copyfile(SRC, OUT)
-    if os.path.getsize(OUT) != os.path.getsize(SRC):
-        sys.exit("entry.png copy is incomplete")
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    with open(source, "rb") as handle:
+        head = handle.read(len(PNG_SIGNATURE))
+    if head != PNG_SIGNATURE:
+        print("entry.png is not a PNG file", file=sys.stderr)
+        return 1
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "output"
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(source, target)
+    print("Copied entry.png into " + out_dir)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

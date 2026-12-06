@@ -1,20 +1,15 @@
-# Saturday 5 December 2026 front page: 31 dated stories in one image
+# Saturday 5 December 2026 — Illustrated World Front Page
 
-[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/competitions/news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/ChristaNavisa/news-image-20261205/rank.svg)](https://make.fun/competitions/news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/ChristaNavisa/news-image-20261205/reward.svg)](https://make.fun/competitions/news-image-20261205)
+[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/c/news-image-20261205/)
+[![rank](https://make.fun/badge/news-image-20261205/ChristaNavisa/news-image-20261205-v6/rank.svg)](https://make.fun/c/news-image-20261205/)
+[![reward](https://make.fun/badge/news-image-20261205/ChristaNavisa/news-image-20261205-v6/reward.svg)](https://make.fun/c/news-image-20261205/)
 
-A single front page summing up the world news of Saturday 5 December 2026:
-31 dated stories across 6 continents and space, drawn as one clean
-1024x1024 newspaper page. The lead stories are the tunnel fire in Fujian,
-China, in which 26 people died, the Gambia election, and the F-16 down
-over Hormuz — the day's most consequential events — followed by the day's
-other major stories from every region and field, including the killing of
-50+ villagers in Nigeria, the Russian strikes that killed 12 in Ukraine
-and cut power all day, the end of the Reko Diq mine siege with 8 hostages
-dead, and China's first asteroid sample.
+One image summing up the world's news of Saturday 5 December 2026: the day's most consequential stories from every region, drawn as a single illustrated newspaper front page that names its date, so anyone who missed the day can tell what happened from the picture alone.
 
-The image names its day (Saturday 5 December 2026) and dates each story,
-so a reader who missed the day can tell what happened from the page alone.
-Every fact was checked against live reporting of 5 December 2026, and the
-big stories from other days are named in the date-check strip instead.
+## Run
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+```
+
+The program verifies that entry.png is a PNG, then copies it into the output directory as entry.png.
